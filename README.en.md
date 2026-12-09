@@ -28,6 +28,22 @@ JClaw is an AI office suite that several companies use for their day-to-day team
 - **Your data stays with you**: messages, files and accounts are stored on your own server
 - **Japanese first**: the UI defaults to Japanese and can switch to English or Chinese (Simplified / Traditional)
 
+## Screenshots
+
+The community edition (web). All data on screen is made up.
+
+| Workdesk (weekly plan and tasks) | Chat |
+|---|---|
+| <img src="docs/screenshots/workdesk.png" alt="Workdesk" width="100%"> | <img src="docs/screenshots/chat.png" alt="Chat" width="100%"> |
+
+The hosted edition, [JClaw Work](https://work.jclawai.net), is available on iOS, Android and the web (images from its App Store listing).
+
+<p>
+  <img src="docs/screenshots/work-mobile-chat.png" alt="Chat in JClaw Work" width="32%">
+  <img src="docs/screenshots/work-mobile-tasks.png" alt="Tasks in JClaw Work" width="32%">
+  <img src="docs/screenshots/work-mobile-calls.png" alt="Voice calls in JClaw Work" width="32%">
+</p>
+
 ## Quick start
 
 Requirements: Docker (Compose v2) and at least 8 GB of memory.
