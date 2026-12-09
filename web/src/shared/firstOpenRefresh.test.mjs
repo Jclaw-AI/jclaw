@@ -82,9 +82,9 @@ test('desktopEventStream 如实报告首连与重连', () => {
     timers.push(fn);
     return timers.length;
   };
+  const before = Date.now();
   const off = subscribeDesktopEvent('chat-message', () => {});
   try {
-    const before = Date.now();
     const s1 = FakeEventSource.instances[0];
     assert.equal(desktopEventStreamConnection().openCount, 0, '还没 open');
     s1.simulateOpen();
