@@ -1,0 +1,32 @@
+.DS_Store
+data/
+bin/
+.tools/
+.local/
+*.log
+*.tmp
+
+# Local runtime config and secrets. Commit only *.example files.
+.env
+.env.*
+*.env
+!*.env.example
+!.env.example
+
+# Private keys / certificates / mobile push credentials.
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+firebase*.json
+
+# Local/editor state.
+.idea/
+.vscode/
+coverage/
+.worktrees/
+.artifacts/

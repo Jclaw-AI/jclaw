@@ -1,0 +1,76 @@
+{
+  "id": "jclaw-call",
+  "name": "JClaw Call",
+  "type": "api-service",
+  "version": "0.1.0",
+  "description": "Call domain facade for PWA/RN calls, incoming call control, LiveKit and recording compatibility.",
+  "health": "/healthz",
+  "entry": "/api/call/compat",
+  "menus": [
+    {
+      "key": "call.home",
+      "label": "通话服务",
+      "path": "/api/call/compat",
+      "icon": "phone",
+      "permission": "call.use",
+      "order": 50,
+      "ui_path": "/vue/chat",
+      "ui_section": "comms"
+    },
+    {
+      "key": "call.history",
+      "label": "通话记录",
+      "path": "/api/calls/history",
+      "icon": "history",
+      "permission": "call.use",
+      "order": 60,
+      "ui_path": "/vue/chat",
+      "ui_section": "comms"
+    },
+    {
+      "key": "call.livekit.status",
+      "label": "LiveKit 状态",
+      "path": "/api/livekit/status",
+      "icon": "radio",
+      "permission": "call.admin",
+      "order": 30
+    },
+    {
+      "key": "call.recording.bridge",
+      "label": "录制桥状态",
+      "path": "/api/calls-recording-bridge/status",
+      "icon": "mic",
+      "permission": "call.recording",
+      "order": 40
+    }
+  ],
+  "permissions": [
+    {
+      "key": "call.use",
+      "label": "使用通话"
+    },
+    {
+      "key": "call.recording",
+      "label": "通话录音"
+    },
+    {
+      "key": "call.admin",
+      "label": "通话管理"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  },
+  "events": {
+    "publishes": [
+      "call.incoming",
+      "call.answered",
+      "call.dismissed",
+      "call.ended"
+    ],
+    "subscribes": [
+      "push.token.updated",
+      "mattermost.user.updated"
+    ]
+  }
+}

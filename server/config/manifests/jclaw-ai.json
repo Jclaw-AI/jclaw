@@ -1,0 +1,44 @@
+{
+  "id": "jclaw-ai",
+  "name": "JClaw AI",
+  "type": "api-service",
+  "version": "0.1.0",
+  "description": "OpenAI-compatible AI adapter for JClaw services.",
+  "health": "/healthz",
+  "entry": "/",
+  "menus": [
+    {
+      "key": "ai.models",
+      "label": "模型列表",
+      "path": "/v1/models",
+      "icon": "brain",
+      "permission": "ai.models",
+      "order": 10,
+      "ui_path": "/vue/admin?tab=llm-control",
+      "ui_section": "ai"
+    },
+    {
+      "key": "ai.upstream",
+      "label": "上游配置",
+      "path": "/_debug/upstream",
+      "icon": "route",
+      "permission": "ai.models",
+      "order": 20,
+      "ui_path": "/vue/admin?tab=llm-control",
+      "ui_section": "ai"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "ai.chat",
+      "label": "AI 对话"
+    },
+    {
+      "key": "ai.models",
+      "label": "查看模型"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  }
+}

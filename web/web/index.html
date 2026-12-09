@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JClaw</title>
+    <style>
+      html, body { height: 100%; margin: 0; overflow: hidden; }
+      /* #root 必须是 flex 容器，否则 RN 应用的 flex:1 拿不到高度 → 内容溢出视口 → 页面上下抖动 */
+      #root { height: 100%; display: flex; flex-direction: column; }
+      body { font-family: -apple-system, system-ui, "Segoe UI", sans-serif; }
+      /* 表单组件自行呈现边框和焦点态，避免浏览器再叠加一圈突兀的系统外框。 */
+      input:focus, textarea:focus, [contenteditable="true"]:focus {
+        outline: none !important;
+        box-shadow: none !important;
+      }
+      /* 保留滚轮、触控板和键盘滚动能力，不显示占位滚动条。 */
+      * { scrollbar-width: none; }
+      ::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="./bundle.web.js?v=83ec0d69d2"></script>
+  </body>
+</html>

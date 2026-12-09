@@ -1,0 +1,290 @@
+{
+ "纯文本": {
+  "src": "就是一句话",
+  "html": "<p>就是一句话</p>"
+ },
+ "多段": {
+  "src": "第一段\n\n第二段",
+  "html": "<p>第一段</p>\n<p>第二段</p>"
+ },
+ "段内换行": {
+  "src": "第一行\n第二行",
+  "html": "<p>第一行\n第二行</p>"
+ },
+ "h1": {
+  "src": "# 标题一",
+  "html": "<h1>标题一</h1>"
+ },
+ "h2": {
+  "src": "## 标题二",
+  "html": "<h2>标题二</h2>"
+ },
+ "h3-h6": {
+  "src": "### 三\n\n#### 四\n\n##### 五\n\n###### 六",
+  "html": "<h3>三</h3>\n<h4>四</h4>\n<h5>五</h5>\n<h6>六</h6>"
+ },
+ "粗体": {
+  "src": "这是 **粗** 的",
+  "html": "<p>这是 <strong>粗</strong> 的</p>"
+ },
+ "斜体": {
+  "src": "这是 *斜* 的",
+  "html": "<p>这是 <em>斜</em> 的</p>"
+ },
+ "粗斜嵌套": {
+  "src": "**粗里有 *斜* 的**",
+  "html": "<p><strong>粗里有 <em>斜</em> 的</strong></p>"
+ },
+ "下划线式粗斜": {
+  "src": "__粗__ 和 _斜_",
+  "html": "<p><strong>粗</strong> 和 <em>斜</em></p>"
+ },
+ "删除线": {
+  "src": "~~删掉~~",
+  "html": "<p><del>删掉</del></p>"
+ },
+ "行内代码": {
+  "src": "用 `npm run build` 跑",
+  "html": "<p>用 <code>npm run build</code> 跑</p>"
+ },
+ "行内代码含特殊字符": {
+  "src": "`a < b && c > d`",
+  "html": "<p><code>a &lt; b &amp;&amp; c &gt; d</code></p>"
+ },
+ "代码块无语言": {
+  "src": "```\nplain code\n```",
+  "html": "<pre><code>plain code\n</code></pre>"
+ },
+ "代码块有语言": {
+  "src": "```ts\nconst a = 1;\n```",
+  "html": "<pre><code class=\"language-ts\">const a = 1;\n</code></pre>"
+ },
+ "代码块含空行": {
+  "src": "```\na\n\nb\n```",
+  "html": "<pre><code>a\n\nb\n</code></pre>"
+ },
+ "无序列表": {
+  "src": "- 甲\n- 乙\n- 丙",
+  "html": "<ul>\n<li>甲</li>\n<li>乙</li>\n<li>丙</li>\n</ul>"
+ },
+ "无序列表星号": {
+  "src": "* 甲\n* 乙",
+  "html": "<ul>\n<li>甲</li>\n<li>乙</li>\n</ul>"
+ },
+ "有序列表": {
+  "src": "1. 第一\n2. 第二",
+  "html": "<ol>\n<li>第一</li>\n<li>第二</li>\n</ol>"
+ },
+ "有序列表自定义起点": {
+  "src": "3. 三\n4. 四",
+  "html": "<ol start=\"3\">\n<li>三</li>\n<li>四</li>\n</ol>"
+ },
+ "嵌套列表": {
+  "src": "- 甲\n  - 甲一\n  - 甲二\n- 乙",
+  "html": "<ul>\n<li>甲\n<ul>\n<li>甲一</li>\n<li>甲二</li>\n</ul>\n</li>\n<li>乙</li>\n</ul>"
+ },
+ "列表项多段": {
+  "src": "- 甲\n\n- 乙",
+  "html": "<ul>\n<li>\n<p>甲</p>\n</li>\n<li>\n<p>乙</p>\n</li>\n</ul>"
+ },
+ "任务列表": {
+  "src": "- [ ] 未做\n- [x] 已做",
+  "html": "<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled=\"\"/> 未做</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled=\"\" checked=\"\"/> 已做</li>\n</ul>"
+ },
+ "引用": {
+  "src": "> 引用一行",
+  "html": "<blockquote>\n<p>引用一行</p>\n</blockquote>"
+ },
+ "多行引用": {
+  "src": "> 第一行\n> 第二行",
+  "html": "<blockquote>\n<p>第一行\n第二行</p>\n</blockquote>"
+ },
+ "分割线": {
+  "src": "上\n\n---\n\n下",
+  "html": "<p>上</p>\n<hr/>\n<p>下</p>"
+ },
+ "链接": {
+  "src": "看 [文档](https://example.com/a)",
+  "html": "<p>看 <a href=\"https://example.com/a\">文档</a></p>"
+ },
+ "裸链接自动识别": {
+  "src": "见 https://example.com/b 这里",
+  "html": "<p>见 <a href=\"https://example.com/b\">https://example.com/b</a> 这里</p>"
+ },
+ "图片": {
+  "src": "![图说](https://example.com/i.png)",
+  "html": "<link rel=\"preload\" as=\"image\" href=\"https://example.com/i.png\"/><p><img src=\"https://example.com/i.png\" alt=\"图说\"/></p>"
+ },
+ "表格": {
+  "src": "| 甲 | 乙 |\n| --- | --- |\n| 1 | 2 |",
+  "html": "<table><thead><tr><th>甲</th><th>乙</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>"
+ },
+ "表格对齐": {
+  "src": "| 左 | 中 | 右 |\n| :-- | :-: | --: |\n| a | b | c |",
+  "html": "<table><thead><tr><th style=\"text-align:left\">左</th><th style=\"text-align:center\">中</th><th style=\"text-align:right\">右</th></tr></thead><tbody><tr><td style=\"text-align:left\">a</td><td style=\"text-align:center\">b</td><td style=\"text-align:right\">c</td></tr></tbody></table>"
+ },
+ "表格含行内样式": {
+  "src": "| 名 | 值 |\n| --- | --- |\n| **粗** | `码` |",
+  "html": "<table><thead><tr><th>名</th><th>值</th></tr></thead><tbody><tr><td><strong>粗</strong></td><td><code>码</code></td></tr></tbody></table>"
+ },
+ "混合": {
+  "src": "## 小结\n\n- **要点**:见 [这里](https://example.com/c)\n- `代码`\n\n> 备注\n\n```js\nok()\n```",
+  "html": "<h2>小结</h2>\n<ul>\n<li><strong>要点</strong>:见 <a href=\"https://example.com/c\">这里</a></li>\n<li><code>代码</code></li>\n</ul>\n<blockquote>\n<p>备注</p>\n</blockquote>\n<pre><code class=\"language-js\">ok()\n</code></pre>"
+ },
+ "中文标点与链接": {
+  "src": "请看【文档】https://example.com/d ,谢谢",
+  "html": "<p>请看【文档】<a href=\"https://example.com/d\">https://example.com/d</a> ,谢谢</p>"
+ },
+ "HTML 不许执行": {
+  "src": "<script>alert(1)</script> 后面",
+  "html": ""
+ },
+ "HTML 标签当文本": {
+  "src": "<b>不该加粗</b>",
+  "html": "<p>不该加粗</p>"
+ },
+ "星号不成对": {
+  "src": "单个 * 星号",
+  "html": "<p>单个 * 星号</p>"
+ },
+ "下划线在词中间": {
+  "src": "snake_case_name 不该变斜体",
+  "html": "<p>snake_case_name 不该变斜体</p>"
+ },
+ "下划线紧跟词尾": {
+  "src": "a_b_ c",
+  "html": "<p>a_b_ c</p>"
+ },
+ "下划线前是汉字": {
+  "src": "甲_乙_ 丙",
+  "html": "<p>甲_乙_ 丙</p>"
+ },
+ "连续强调": {
+  "src": "**a**​**b**",
+  "html": "<p><strong>a</strong>​<strong>b</strong></p>"
+ },
+ "空字符串": {
+  "src": "",
+  "html": ""
+ },
+ "只有空白": {
+  "src": "   \n  ",
+  "html": ""
+ },
+ "结尾换行": {
+  "src": "一句话\n",
+  "html": "<p>一句话</p>"
+ },
+ "反引号未闭合": {
+  "src": "`未闭合",
+  "html": "<p>`未闭合</p>"
+ },
+ "方括号非链接": {
+  "src": "[不是链接] 后面",
+  "html": "<p>[不是链接] 后面</p>"
+ },
+ "转义星号": {
+  "src": "\\*不是斜体\\*",
+  "html": "<p>*不是斜体*</p>"
+ },
+ "危险:javascript": {
+  "src": "[点我](javascript:alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:大小写": {
+  "src": "[点我](JaVaScRiPt:alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:十进制实体": {
+  "src": "[点我](&#106;avascript:alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:十六进制实体": {
+  "src": "[点我](&#x6A;avascript:alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:实体冒号": {
+  "src": "[点我](javascript&colon;alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:协议内 tab 实体": {
+  "src": "[点我](java&#9;script:alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:协议内换行实体": {
+  "src": "[点我](java&#10;script:alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:前导控制字符": {
+  "src": "[点我](&#1;javascript:alert(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:vbscript": {
+  "src": "[点我](vbscript:msgbox(1))",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:data 链接": {
+  "src": "[点我](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:file": {
+  "src": "[点我](file:///etc/passwd)",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:未知协议": {
+  "src": "[点我](foo:bar)",
+  "html": "<p><a href=\"\">点我</a></p>"
+ },
+ "危险:链接文字带粗体": {
+  "src": "前 [**粗** 字](javascript:alert(1)) 后",
+  "html": "<p>前 <a href=\"\"><strong>粗</strong> 字</a> 后</p>"
+ },
+ "危险:图片 javascript": {
+  "src": "![示意图](javascript:alert(1))",
+  "html": "<p><img alt=\"示意图\"/></p>"
+ },
+ "危险:图片 data": {
+  "src": "![示意图](data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=)",
+  "html": "<p><img alt=\"示意图\"/></p>"
+ },
+ "安全:https 带实体": {
+  "src": "[文档](https://example.com/?a=1&amp;b=2)",
+  "html": "<p><a href=\"https://example.com/?a=1&amp;b=2\">文档</a></p>"
+ },
+ "安全:mailto": {
+  "src": "[写信](mailto:a@example.com)",
+  "html": "<p><a href=\"mailto:a@example.com\">写信</a></p>"
+ },
+ "安全:站内绝对路径": {
+  "src": "[文档](/library/doc/1)",
+  "html": "<p><a href=\"/library/doc/1\">文档</a></p>"
+ },
+ "安全:锚点": {
+  "src": "[跳到](#sec-2)",
+  "html": "<p><a href=\"#sec-2\">跳到</a></p>"
+ },
+ "安全:查询串": {
+  "src": "[筛选](?tab=all)",
+  "html": "<p><a href=\"?tab=all\">筛选</a></p>"
+ },
+ "安全:冒号在斜杠后": {
+  "src": "[x](/a:b)",
+  "html": "<p><a href=\"/a:b\">x</a></p>"
+ },
+ "安全:地址含成对括号": {
+  "src": "[维基](https://en.wikipedia.org/wiki/Foo_(bar)) 后",
+  "html": "<p><a href=\"https://en.wikipedia.org/wiki/Foo_(bar)\">维基</a> 后</p>"
+ },
+ "刻意:tel": {
+  "src": "[打电话](tel:+1-555-0100)",
+  "html": "<p><a href=\"\">打电话</a></p>"
+ },
+ "刻意:irc": {
+  "src": "[频道](irc://irc.example.com/x)",
+  "html": "<p><a href=\"irc://irc.example.com/x\">频道</a></p>"
+ },
+ "刻意:裸相对路径": {
+  "src": "[附件](files/a.pdf)",
+  "html": "<p><a href=\"files/a.pdf\">附件</a></p>"
+ }
+}

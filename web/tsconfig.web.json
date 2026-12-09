@@ -1,0 +1,20 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "es2021"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    // 允许 import './x.ts':带扩展名后 node --experimental-strip-types 才能直接加载被测模块
+    // 的本地依赖(2026-08-24:desktopEventStream 的行为级测试需要真实引入 sseRetryPlan)。
+    // esbuild 与 metro 都能正常解析带扩展名的导入。
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "react-native-webview": ["web/rnw-webview-shim.tsx"]
+    }
+  },
+  "include": ["index.web.tsx", "web/**/*.tsx", "src/**/*.tsx", "src/**/*.ts", "src/**/*.json"],
+  "exclude": ["**/node_modules"]
+}

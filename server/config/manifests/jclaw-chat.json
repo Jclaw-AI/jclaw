@@ -1,0 +1,88 @@
+{
+  "id": "jclaw-chat",
+  "name": "JClaw Chat",
+  "type": "api-service",
+  "version": "0.1.0",
+  "description": "Chat domain facade for Mattermost channels, messages, uploads, unread summaries and chat actions.",
+  "health": "/healthz",
+  "entry": "/api/chat/compat",
+  "menus": [
+    {
+      "key": "chat.home",
+      "label": "聊天服务",
+      "path": "/api/chat/compat",
+      "icon": "message-circle",
+      "permission": "chat.read",
+      "order": 20,
+      "ui_path": "/vue/chat",
+      "ui_section": "comms"
+    },
+    {
+      "key": "chat.channels",
+      "label": "频道",
+      "path": "/api/channels",
+      "icon": "hash",
+      "permission": "chat.read",
+      "order": 10,
+      "ui_paths": [
+        "/vue/chat",
+        "/vue/admin?tab=channels"
+      ],
+      "ui_section": "comms"
+    },
+    {
+      "key": "chat.unread",
+      "label": "未读统计",
+      "path": "/api/chat/unread-summary",
+      "icon": "bell",
+      "permission": "chat.read",
+      "order": 30,
+      "ui_path": "/vue/chat",
+      "ui_section": "comms"
+    },
+    {
+      "key": "chat.team",
+      "label": "团队通讯录",
+      "path": "/api/team",
+      "icon": "users",
+      "permission": "chat.read",
+      "order": 40,
+      "ui_path": "/vue/chat",
+      "ui_section": "comms"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "chat.read",
+      "label": "查看聊天"
+    },
+    {
+      "key": "chat.write",
+      "label": "发送消息"
+    },
+    {
+      "key": "chat.upload",
+      "label": "上传聊天附件"
+    },
+    {
+      "key": "chat.admin",
+      "label": "聊天管理"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  },
+  "events": {
+    "publishes": [
+      "chat.message.created",
+      "chat.message.read",
+      "chat.attachment.uploaded",
+      "chat.channel.created"
+    ],
+    "subscribes": [
+      "push.token_registered",
+      "call.ended",
+      "task.created"
+    ]
+  }
+}

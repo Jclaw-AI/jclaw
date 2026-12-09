@@ -1,0 +1,450 @@
+# JClaw community edition — chat, voice calls, files and tasks on your own server.
+#
+#   scripts/init.sh          # once: creates .env with random secrets
+#   docker compose up -d
+#
+# Caddy (HTTP) and LiveKit (WebRTC media) are the only containers that publish
+# ports. Everything else lives on the internal "backend" network.
+#
+# Mattermost Team Edition runs as a separate, unmodified container and is used
+# only through its API. It is licensed separately; see NOTICE.
+
+name: jclaw
+
+x-restart: &restart
+  restart: unless-stopped
+
+# Settings every JClaw service reads.
+x-jclaw-env: &jclaw-env
+  TZ: ${TZ:-Asia/Tokyo}
+  JCLAW_ENV: ${JCLAW_ENV:-production}
+  JCLAW_PUBLIC_URL: ${JCLAW_PUBLIC_URL:-http://localhost:8080}
+  JCLAW_PUBLIC_BASE_URL: ${JCLAW_PUBLIC_URL:-http://localhost:8080}
+  JCLAW_DATABASE_DRIVER: pgx
+  JCLAW_DATABASE_URL: postgres://jclaw:${POSTGRES_PASSWORD:?run scripts/init.sh}@postgres:5432/jclaw?sslmode=disable
+  JCLAW_AUTH_SESSION_SECRET: ${JCLAW_SESSION_SECRET:?run scripts/init.sh}
+  JCLAW_VAULT_KEY: ${JCLAW_VAULT_KEY:?run scripts/init.sh}
+  JCLAW_INTERNAL_EVENT_TOKEN: ${JCLAW_INTERNAL_TOKEN:?run scripts/init.sh}
+  JCLAW_INTERNAL_TOKEN: ${JCLAW_INTERNAL_TOKEN}
+  JCLAW_PUSH_DISPATCH_TOKEN: ${JCLAW_INTERNAL_TOKEN}
+  JCLAW_CALLS_BRIDGE_SHARED_TOKEN: ${JCLAW_INTERNAL_TOKEN}
+  JCLAW_FILE_SERVICE_TOKEN: ${JCLAW_INTERNAL_TOKEN}
+  JCLAW_TASK_ACTION_SECRET: ${JCLAW_INTERNAL_TOKEN}
+  JCLAW_CREDENTIAL_ENCRYPTION_KEY: ${JCLAW_VAULT_KEY}
+  JCLAW_MM_URL: http://mattermost:8065
+  JCLAW_MM_API_URL: http://mattermost:8065/api/v4
+  JCLAW_EVENTS_URL: http://chat:3464
+  JCLAW_CHAT_URL: http://chat:3464
+  JCLAW_WORKER_URL: http://worker:3461
+  JCLAW_RESOURCE_URL: http://resource:3462
+  JCLAW_FILE_SERVICE_URL: http://resource:3462
+  JCLAW_AUTH_URL: http://auth:3463
+  JCLAW_PEOPLE_URL: http://people:3465
+  JCLAW_CALL_URL: http://call:3460
+  REDIS_URL: redis://:${VALKEY_PASSWORD:?run scripts/init.sh}@valkey:6379/0
+  JCLAW_PRESENCE_REDIS_URL: redis://:${VALKEY_PASSWORD}@valkey:6379/1
+  JCLAW_AUTH_QR_REDIS_URL: redis://:${VALKEY_PASSWORD}@valkey:6379/2
+  # Object storage: services sign URLs for the internal endpoint; URLs handed
+  # to browsers are rewritten to the public one (Caddy forwards /s3/*).
+  FILE_SERVICE_S3_ENDPOINT: http://seaweedfs:8333
+  FILE_SERVICE_S3_PUBLIC_URL: ${JCLAW_PUBLIC_URL:-http://localhost:8080}/s3
+
+x-jclaw: &jclaw
+  <<: *restart
+  image: jclaw:${JCLAW_VERSION:-local}
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    setup:
+      condition: service_completed_successfully
+  volumes:
+    - jclaw-state:/var/lib/jclaw-state:ro
+  networks: [backend]
+
+services:
+  caddy:
+    <<: *restart
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    depends_on: [core, livekit]
+    environment:
+      JCLAW_SITE_ADDRESS: ${JCLAW_SITE_ADDRESS:-:80}
+    ports:
+      - "${JCLAW_HTTP_PORT:-8080}:80"
+      - "${JCLAW_HTTPS_PORT:-8443}:443"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge, backend]
+
+  # ---- JClaw services (one image, one command each) ----
+
+  migrate:
+    image: jclaw:${JCLAW_VERSION:-local}
+    build:
+      context: .
+    command: ["jclaw-migrate"]
+    environment:
+      <<: *jclaw-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [backend]
+
+  setup:
+    # One-shot: creates the first admin, the team, the JClaw bot and access
+    # tokens through the Mattermost API, and stores the tokens for the
+    # JClaw services on the shared state volume.
+    image: jclaw:${JCLAW_VERSION:-local}
+    entrypoint: ["/bin/sh", "/opt/jclaw/mattermost-setup.sh"]
+    depends_on:
+      mattermost:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *jclaw-env
+      JCLAW_COMPANY_NAME: ${JCLAW_COMPANY_NAME:-}
+      JCLAW_DEPARTMENT_NAME: ${JCLAW_DEPARTMENT_NAME:-}
+      JCLAW_ADMIN_USERNAME: ${JCLAW_ADMIN_USERNAME:-admin}
+      JCLAW_ADMIN_EMAIL: ${JCLAW_ADMIN_EMAIL:-admin@example.com}
+      JCLAW_ADMIN_PASSWORD: ${JCLAW_ADMIN_PASSWORD:?run scripts/init.sh}
+      JCLAW_TEAM_NAME: ${JCLAW_TEAM_NAME:-jclaw}
+      JCLAW_TEAM_DISPLAY_NAME: ${JCLAW_TEAM_DISPLAY_NAME:-JClaw}
+      JCLAW_BOT_USERNAME: ${JCLAW_BOT_USERNAME:-jclaw}
+      JCLAW_BOT_DISPLAY_NAME: ${JCLAW_BOT_DISPLAY_NAME:-JClaw AI}
+    volumes:
+      - jclaw-state:/var/lib/jclaw-state
+    networks: [backend]
+
+  core:
+    <<: *jclaw
+    command: ["jclaw-core"]
+    environment:
+      <<: *jclaw-env
+      JCLAW_CORE_ADDR: ":4100"
+      JCLAW_CORE_DATA_DIR: /var/lib/jclaw
+      JCLAW_CORE_REGISTRY_STORE: postgres
+      JCLAW_CORE_LEGACY_ROUTES_CONFIG: /opt/jclaw/config/routes.json
+      JCLAW_CORE_APPS_CONFIG: /opt/jclaw/config/apps.json
+      JCLAW_CORE_VUE_FRONTEND_DIR: /opt/jclaw/web
+      JCLAW_CORE_VUE_FRONTEND_BASE_PATH: /app
+    networks: [backend]
+
+  auth:
+    <<: *jclaw
+    command: ["jclaw-auth"]
+    environment:
+      <<: *jclaw-env
+      JCLAW_AUTH_ADDR: ":3463"
+      JCLAW_AUTH_MATTERMOST_API_URL: http://mattermost:8065/api/v4
+      JCLAW_MM_LANDING_URL: /app/
+
+  people:
+    <<: *jclaw
+    command: ["jclaw-people"]
+    environment:
+      <<: *jclaw-env
+      JCLAW_PEOPLE_ADDR: ":3465"
+      JCLAW_PEOPLE_AVATAR_DIR: /var/lib/jclaw/avatars
+      JCLAW_PEOPLE_EMPLOYEES_FILE: /var/lib/jclaw/employees.json
+    volumes:
+      - jclaw-state:/var/lib/jclaw-state:ro
+      - jclaw-people:/var/lib/jclaw
+
+  chat:
+    <<: *jclaw
+    command: ["jclaw-chat"]
+    environment:
+      <<: *jclaw-env
+      JCLAW_CHAT_ADDR: ":3464"
+      JCLAW_MM_DATABASE_URL: postgres://mattermost:${MATTERMOST_DB_PASSWORD:?run scripts/init.sh}@postgres:5432/mattermost?sslmode=disable
+      JCLAW_CHAT_MATTERMOST_EVENTS_ENABLED: "true"
+      # AI replies when someone messages or @mentions the bot.
+      # Any OpenAI-compatible API works; APIRouter is the default.
+      JCLAW_CHAT_AI_BASE_URL: ${LLM_BASE_URL:-https://apirouter.jp/v1}
+      JCLAW_CHAT_AI_API_KEY: ${LLM_API_KEY:-}
+      JCLAW_CHAT_AI_MODEL: ${LLM_MODEL:-gpt-5-mini}
+      JCLAW_CHAT_ASR_MODELS: ${ASR_MODEL:-whisper-1}
+    volumes:
+      - jclaw-state:/var/lib/jclaw-state:ro
+      - jclaw-chat:/var/lib/jclaw
+    networks: [backend, egress]
+
+  worker:
+    <<: *jclaw
+    command: ["jclaw-worker"]
+    environment:
+      <<: *jclaw-env
+      JCLAW_WORKER_ADDR: ":3461"
+      JCLAW_WORKER_BACKGROUND_ENABLED: "true"
+      JCLAW_WORKER_VAPID_KEYS_FILE: /var/lib/jclaw/vapid-keys.json
+    volumes:
+      - jclaw-state:/var/lib/jclaw-state:ro
+      - jclaw-worker:/var/lib/jclaw
+
+  resource:
+    <<: *jclaw
+    command: ["jclaw-resource"]
+    environment:
+      <<: *jclaw-env
+      JCLAW_RESOURCE_ADDR: ":3462"
+      JCLAW_LIBRARY_UPLOAD_DIR: /var/lib/jclaw/library
+      FILE_SERVICE_DATABASE_URL: postgres://jclaw:${POSTGRES_PASSWORD}@postgres:5432/jclaw?sslmode=disable
+      FILE_SERVICE_S3_REGION: us-east-1
+      FILE_SERVICE_S3_BUCKET: jclaw
+      FILE_SERVICE_S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY:?run scripts/init.sh}
+      FILE_SERVICE_S3_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:?run scripts/init.sh}
+    volumes:
+      - jclaw-state:/var/lib/jclaw-state:ro
+      - jclaw-resource:/var/lib/jclaw
+
+  call:
+    <<: *jclaw
+    command: ["jclaw-call"]
+    environment:
+      <<: *jclaw-env
+      JCLAW_CALL_ADDR: ":3460"
+      JCLAW_CALL_PUBLIC_BASE_URL: ${JCLAW_PUBLIC_URL:-http://localhost:8080}
+      LIVEKIT_API_URL: http://livekit:7880
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?run scripts/init.sh}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?run scripts/init.sh}
+      LIVEKIT_SIGNAL_URL: ${LIVEKIT_PUBLIC_URL:-ws://localhost:8080}
+      LIVEKIT_RECORDINGS_DIR: /var/lib/jclaw/recordings
+      # Speech-to-text for call captions (OpenAI-compatible /audio/transcriptions).
+      JCLAW_ASR_BASE_URL: ${LLM_BASE_URL:-https://apirouter.jp/v1}
+      JCLAW_ASR_API_KEY: ${LLM_API_KEY:-}
+      JCLAW_ASR_MODEL: ${ASR_MODEL:-whisper-1}
+    volumes:
+      - jclaw-state:/var/lib/jclaw-state:ro
+      - jclaw-call:/var/lib/jclaw
+    networks: [backend, egress]
+
+  # ---- Third-party components ----
+
+  postgres:
+    <<: *restart
+    image: postgres:17.12-alpine@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+    environment:
+      POSTGRES_USER: jclaw
+      POSTGRES_DB: jclaw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      MATTERMOST_DB_PASSWORD: ${MATTERMOST_DB_PASSWORD}
+    configs:
+      - source: postgres-init
+        target: /docker-entrypoint-initdb.d/10-mattermost.sh
+        mode: 0555
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jclaw -d jclaw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [backend]
+
+  valkey:
+    <<: *restart
+    image: valkey/valkey:8.1.12-alpine@sha256:c3b7a10e8080c9de0c61791a78c791b293fa440e791d7b67bcd2be968f3446a7
+    command: ["valkey-server", "--requirepass", "${VALKEY_PASSWORD}", "--save", "60", "1"]
+    volumes:
+      - valkey-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli --no-auth-warning -a \"$$VALKEY_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    environment:
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD}
+    networks: [backend]
+
+  seaweedfs:
+    <<: *restart
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
+    entrypoint: ["/bin/sh", "/jclaw/start.sh"]
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+    configs:
+      - source: seaweedfs-start
+        target: /jclaw/start.sh
+        mode: 0555
+    volumes:
+      - seaweedfs-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status && nc -z 127.0.0.1 8333"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [backend]
+
+  mattermost:
+    <<: *restart
+    # Team Edition publishes linux/amd64 images only. On Apple Silicon it runs
+    # through Docker's amd64 emulation (Rosetta / QEMU).
+    image: mattermost/mattermost-team-edition:11.11.5@sha256:ad483bd93a237945609d623f527b633f96d43a46bcb815f07b74c7264d04d044
+    platform: linux/amd64
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    environment:
+      MM_SQLSETTINGS_DRIVERNAME: postgres
+      MM_SQLSETTINGS_DATASOURCE: postgres://mattermost:${MATTERMOST_DB_PASSWORD}@postgres:5432/mattermost?sslmode=disable&connect_timeout=10
+      MM_SERVICESETTINGS_SITEURL: http://mattermost:8065
+      MM_SERVICESETTINGS_LISTENADDRESS: ":8065"
+      MM_SERVICESETTINGS_ENABLELOCALMODE: "true"
+      MM_SERVICESETTINGS_ENABLEUSERACCESSTOKENS: "true"
+      MM_SERVICESETTINGS_ENABLEBOTACCOUNTCREATION: "true"
+      MM_SERVICESETTINGS_ENABLESECURITYFIXALERT: "false"
+      MM_TEAMSETTINGS_ENABLEOPENSERVER: "false"
+      MM_FILESETTINGS_DRIVERNAME: amazons3
+      MM_FILESETTINGS_AMAZONS3ACCESSKEYID: ${S3_ACCESS_KEY}
+      MM_FILESETTINGS_AMAZONS3SECRETACCESSKEY: ${S3_SECRET_KEY}
+      MM_FILESETTINGS_AMAZONS3BUCKET: mattermost
+      MM_FILESETTINGS_AMAZONS3ENDPOINT: seaweedfs:8333
+      MM_FILESETTINGS_AMAZONS3REGION: us-east-1
+      MM_FILESETTINGS_AMAZONS3SSL: "false"
+      # No plugins: JClaw only needs the core chat API.
+      MM_PLUGINSETTINGS_ENABLE: "false"
+      MM_PLUGINSETTINGS_ENABLEUPLOADS: "false"
+      MM_PLUGINSETTINGS_ENABLEMARKETPLACE: "false"
+      MM_PLUGINSETTINGS_AUTOMATICPREPACKAGEDPLUGINS: "false"
+      MM_LOGSETTINGS_ENABLEDIAGNOSTICS: "false"
+      MM_EMAILSETTINGS_SENDEMAILNOTIFICATIONS: "false"
+      MM_EMAILSETTINGS_SENDPUSHNOTIFICATIONS: "false"
+    volumes:
+      - mattermost-config:/mattermost/config
+      - mattermost-data:/mattermost/data
+      - mattermost-logs:/mattermost/logs
+      - mattermost-plugins:/mattermost/plugins
+    healthcheck:
+      test: ["CMD", "/mattermost/bin/mmctl", "system", "status", "--local"]
+      interval: 15s
+      timeout: 10s
+      start_period: 120s
+      retries: 10
+    networks: [backend]
+
+  livekit:
+    <<: *restart
+    image: livekit/livekit-server:v1.9.4
+    # LIVEKIT_NODE_IP: the IP address browsers use to reach this machine for
+    # call media (127.0.0.1 for local use; the server's LAN or public IP otherwise).
+    command: ["--config", "/etc/livekit.yaml", "--node-ip", "${LIVEKIT_NODE_IP:-127.0.0.1}"]
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    configs:
+      - source: livekit
+        target: /etc/livekit.yaml
+    ports:
+      # WebRTC media. Open these on your firewall for calls from other machines.
+      - "7881:7881/tcp"
+      - "50000-50100:50000-50100/udp"
+    networks: [backend, egress]
+
+# Small config files are inlined here (not bind-mounted) so the stack also
+# works when the project folder is not shared with the Docker VM or daemon.
+# "$$" is a literal "$" for the program, not compose interpolation.
+configs:
+  caddyfile:
+    content: |
+      # JCLAW_SITE_ADDRESS:
+      #   ":80"               plain HTTP (local use, default)
+      #   "work.example.com"  automatic HTTPS with Let's Encrypt (publish ports 80 and 443)
+      {$$JCLAW_SITE_ADDRESS::80} {
+      	encode zstd gzip
+      	redir / /app/ 302
+      	handle /rtc* {
+      		reverse_proxy livekit:7880
+      	}
+      	# Presigned object-storage URLs (file uploads and downloads). The
+      	# signature covers the internal host, so forward with that Host.
+      	handle_path /s3/* {
+      		request_body {
+      			max_size 5GB
+      		}
+      		reverse_proxy seaweedfs:8333 {
+      			header_up Host seaweedfs:8333
+      			header_up -X-Forwarded-Host
+      			header_up -X-Forwarded-Proto
+      			header_up -X-Forwarded-For
+      		}
+      	}
+      	handle {
+      		reverse_proxy core:4100 {
+      			flush_interval -1
+      		}
+      	}
+      	header -Server
+      }
+
+  livekit:
+    content: |
+      port: 7880
+      rtc:
+        tcp_port: 7881
+        port_range_start: 50000
+        port_range_end: 50100
+        use_external_ip: false
+      room:
+        empty_timeout: 300
+      logging:
+        level: info
+
+  postgres-init:
+    # Runs once when the volume is first created: a separate role and database
+    # for Mattermost, so JClaw and Mattermost never share tables.
+    content: |
+      #!/bin/sh
+      set -eu
+      psql -v ON_ERROR_STOP=1 --username "$$POSTGRES_USER" --dbname "$$POSTGRES_DB" \
+        -v mm_password="$$MATTERMOST_DB_PASSWORD" <<'SQL'
+      CREATE ROLE mattermost LOGIN PASSWORD :'mm_password';
+      CREATE DATABASE mattermost OWNER mattermost;
+      SQL
+
+  seaweedfs-start:
+    # Writes the S3 credentials from the environment, then starts SeaweedFS
+    # (master + volume + filer + S3 gateway in one process).
+    content: |
+      #!/bin/sh
+      set -eu
+      umask 077
+      # The file from a previous start belongs to the seaweed user; sticky
+      # /tmp (protected_regular) would refuse to reopen it, so replace it.
+      rm -f /tmp/s3.json
+      cat > /tmp/s3.json <<JSON
+      {"identities":[{"name":"jclaw",
+        "credentials":[{"accessKey":"$${S3_ACCESS_KEY}","secretKey":"$${S3_SECRET_KEY}"}],
+        "actions":["Admin","Read","List","Tagging","Write"]}]}
+      JSON
+      chown seaweed:seaweed /tmp/s3.json 2>/dev/null || true
+      exec /entrypoint.sh server -dir=/data -s3 -s3.port=8333 -s3.config=/tmp/s3.json \
+        -master.volumeSizeLimitMB=1024 -volume.max=0
+
+networks:
+  edge: {}
+  egress: {}
+  backend:
+    internal: true
+
+volumes:
+  caddy-data:
+  caddy-config:
+  postgres-data:
+  valkey-data:
+  seaweedfs-data:
+  mattermost-config:
+  mattermost-data:
+  mattermost-logs:
+  mattermost-plugins:
+  jclaw-state:
+  jclaw-people:
+  jclaw-chat:
+  jclaw-worker:
+  jclaw-resource:
+  jclaw-call:

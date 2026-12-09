@@ -1,0 +1,8 @@
+[
+  {"base_url": "http://auth:3463"},
+  {"base_url": "http://people:3465"},
+  {"base_url": "http://chat:3464"},
+  {"base_url": "http://worker:3461"},
+  {"base_url": "http://resource:3462"},
+  {"base_url": "http://call:3460"}
+]

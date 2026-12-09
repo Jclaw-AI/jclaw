@@ -1,0 +1,87 @@
+{
+  "id": "jclaw-worker",
+  "name": "JClaw Worker",
+  "type": "worker-service",
+  "version": "0.1.0",
+  "description": "Worker domain facade for tasks, reminders, push registration, notification preferences, daily plan views, and digest delivery.",
+  "health": "/healthz",
+  "entry": "/api/worker/compat",
+  "menus": [
+    {
+      "key": "worker.tasks",
+      "label": "任务",
+      "path": "/api/tasks",
+      "icon": "clipboard-list",
+      "permission": "worker.tasks",
+      "order": 10,
+      "ui_path": "/vue/admin?tab=tasks",
+      "ui_section": "work"
+    },
+    {
+      "key": "worker.reminders",
+      "label": "提醒",
+      "path": "/api/reminders",
+      "icon": "alarm-clock",
+      "permission": "worker.reminders",
+      "order": 30,
+      "ui_path": "/vue/workbench",
+      "ui_section": "work"
+    },
+    {
+      "key": "worker.push",
+      "label": "推送配置",
+      "path": "/api/push/config",
+      "icon": "bell-ring",
+      "permission": "worker.push",
+      "order": 70,
+      "ui_path": "/vue/admin?tab=push",
+      "ui_section": "comms"
+    },
+    {
+      "key": "worker.daily-plan",
+      "label": "每日计划",
+      "path": "/api/me/daily-plan",
+      "icon": "calendar-days",
+      "permission": "worker.tasks",
+      "order": 40,
+      "ui_path": "/vue/workbench",
+      "ui_section": "work"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "worker.tasks",
+      "label": "任务工作流"
+    },
+    {
+      "key": "worker.reminders",
+      "label": "提醒"
+    },
+    {
+      "key": "worker.push",
+      "label": "推送通知"
+    },
+    {
+      "key": "worker.admin",
+      "label": "Worker 管理"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  },
+  "events": {
+    "publishes": [
+      "task.created",
+      "task.updated",
+      "task.done",
+      "reminder.created",
+      "push.token_registered",
+      "notification.sent"
+    ],
+    "subscribes": [
+      "call.incoming",
+      "chat.message.created",
+      "user.updated"
+    ]
+  }
+}

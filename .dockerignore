@@ -1,0 +1,7 @@
+.git
+.env
+**/node_modules
+web/web/bundle.web.js
+web/web/livekit-client.js
+web/web/chat-attachment-hash.worker.js
+**/.DS_Store

@@ -1,0 +1,884 @@
+{
+  "routes": [
+    {
+      "id": "jclaw-chat-api-desktop-events",
+      "path_prefix": "/api/desktop/events",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-auth-api-auth-compat",
+      "path_prefix": "/api/auth/compat",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-auth-config",
+      "path_prefix": "/api/auth/config",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-auth-qr-approve",
+      "path_prefix": "/api/auth/qr/approve",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-auth-qr-challenges",
+      "path_prefix": "/api/auth/qr/challenges",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-auth-qr-challenges-nested",
+      "path_prefix": "/api/auth/qr/challenges/",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-auth-qr-deny",
+      "path_prefix": "/api/auth/qr/deny",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-auth-qr-scan",
+      "path_prefix": "/api/auth/qr/scan",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-authz-catalog",
+      "path_prefix": "/api/authz/catalog",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-authz-check",
+      "path_prefix": "/api/authz/check",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-authz-me",
+      "path_prefix": "/api/authz/me",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-authz-roles",
+      "path_prefix": "/api/authz/roles",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-authz-roles-nested",
+      "path_prefix": "/api/authz/roles/",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-authz-users",
+      "path_prefix": "/api/authz/users",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-authz-users-nested",
+      "path_prefix": "/api/authz/users/",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-desktop-login",
+      "path_prefix": "/api/desktop/login",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-login",
+      "path_prefix": "/api/login",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-logout",
+      "path_prefix": "/api/logout",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-api-session",
+      "path_prefix": "/api/session",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-auth-logout",
+      "path_prefix": "/logout",
+      "target_base_url": "http://auth:3463"
+    },
+    {
+      "id": "jclaw-people-api-admin-companies",
+      "path_prefix": "/api/admin/companies",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-admin-companies-nested",
+      "path_prefix": "/api/admin/companies/",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-admin-departments",
+      "path_prefix": "/api/admin/departments",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-admin-departments-nested",
+      "path_prefix": "/api/admin/departments/",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-admin-employees",
+      "path_prefix": "/api/admin/employees",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-admin-positions",
+      "path_prefix": "/api/admin/positions",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-admin-positions-nested",
+      "path_prefix": "/api/admin/positions/",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-admin-reset-mm-password",
+      "path_prefix": "/api/admin/reset-mm-password",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-agent-actions-people-avatar",
+      "path_prefix": "/api/agent-actions/people/avatar",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-agent-actions-people-display-name",
+      "path_prefix": "/api/agent-actions/people/display-name",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-agent-actions-people-search",
+      "path_prefix": "/api/agent-actions/people/search",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-employees",
+      "path_prefix": "/api/employees",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-employees-nested",
+      "path_prefix": "/api/employees/",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-keywords",
+      "path_prefix": "/api/keywords",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-keywords-nested",
+      "path_prefix": "/api/keywords/",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-me-avatar",
+      "path_prefix": "/api/me/avatar",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-me-avatars",
+      "path_prefix": "/api/me/avatars",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-me-departments",
+      "path_prefix": "/api/me/departments",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-me-display-name",
+      "path_prefix": "/api/me/display-name",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-me-reset-mm-password",
+      "path_prefix": "/api/me/reset-mm-password",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-people-compat",
+      "path_prefix": "/api/people/compat",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-people-api-welcome-done",
+      "path_prefix": "/api/welcome/done",
+      "target_base_url": "http://people:3465"
+    },
+    {
+      "id": "jclaw-chat-api-broadcast",
+      "path_prefix": "/api/broadcast",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-channels",
+      "path_prefix": "/api/channels",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-channels-nested",
+      "path_prefix": "/api/channels/",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-chat",
+      "path_prefix": "/api/chat",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-chat-nested",
+      "path_prefix": "/api/chat/",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-colleagues",
+      "path_prefix": "/api/colleagues",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-ping",
+      "path_prefix": "/api/ping",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-presence",
+      "path_prefix": "/api/presence",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-presence-heartbeat",
+      "path_prefix": "/api/presence/heartbeat",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-presence-state",
+      "path_prefix": "/api/presence/state",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-sync-nested",
+      "path_prefix": "/api/sync/",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-api-team",
+      "path_prefix": "/api/team",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-chat-ws",
+      "path_prefix": "/ws",
+      "target_base_url": "http://chat:3464"
+    },
+    {
+      "id": "jclaw-call-api-call-compat",
+      "path_prefix": "/api/call/compat",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-calls-recording-bridge-start",
+      "path_prefix": "/api/calls-recording-bridge/start",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-calls-recording-bridge-status",
+      "path_prefix": "/api/calls-recording-bridge/status",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-calls-recording-bridge-stop",
+      "path_prefix": "/api/calls-recording-bridge/stop",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-calls-nested",
+      "path_prefix": "/api/calls/",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-incoming-call-answer",
+      "path_prefix": "/api/incoming-call/answer",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-incoming-call-dismiss",
+      "path_prefix": "/api/incoming-call/dismiss",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-incoming-call-me",
+      "path_prefix": "/api/incoming-call/me",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-incoming-call-timeout",
+      "path_prefix": "/api/incoming-call/timeout",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-calls-bridge-webhook",
+      "path_prefix": "/api/livekit/calls-bridge-webhook",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-pwa-call-recording-register",
+      "path_prefix": "/api/livekit/pwa-call-recording/register",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-pwa-call-recording-start",
+      "path_prefix": "/api/livekit/pwa-call-recording/start",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-pwa-call-recording-status",
+      "path_prefix": "/api/livekit/pwa-call-recording/status",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-pwa-call-recording-stop",
+      "path_prefix": "/api/livekit/pwa-call-recording/stop",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-pwa-realtime-transcription-status",
+      "path_prefix": "/api/livekit/pwa-realtime-transcription/status",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-pwa-realtime-transcription-token",
+      "path_prefix": "/api/livekit/pwa-realtime-transcription/token",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-pwa-realtime-transcription-ws",
+      "path_prefix": "/api/livekit/pwa-realtime-transcription/ws",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-recording-file-nested",
+      "path_prefix": "/api/livekit/recording-file/",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-status",
+      "path_prefix": "/api/livekit/status",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-transcribe",
+      "path_prefix": "/api/livekit/transcribe",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-livekit-webhook",
+      "path_prefix": "/api/livekit/webhook",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-diagnostics",
+      "path_prefix": "/api/pwa-call/diagnostics",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-end",
+      "path_prefix": "/api/pwa-call/end",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-join-request",
+      "path_prefix": "/api/pwa-call/join-request",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-join-request-decide",
+      "path_prefix": "/api/pwa-call/join-request/decide",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-presence",
+      "path_prefix": "/api/pwa-call/presence",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-realtime-transcription-token",
+      "path_prefix": "/api/pwa-call/realtime-transcription/token",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-recording-start",
+      "path_prefix": "/api/pwa-call/recording/start",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-recording-status",
+      "path_prefix": "/api/pwa-call/recording/status",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-recording-stop",
+      "path_prefix": "/api/pwa-call/recording/stop",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-screen-share-status",
+      "path_prefix": "/api/pwa-call/screen-share/status",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-status",
+      "path_prefix": "/api/pwa-call/status",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-api-pwa-call-token",
+      "path_prefix": "/api/pwa-call/token",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-call-plugins-com-mattermost-calls-calls-nested",
+      "path_prefix": "/plugins/com.mattermost.calls/calls/",
+      "target_base_url": "http://call:3460"
+    },
+    {
+      "id": "jclaw-worker-api-admin-daily-planner-run",
+      "path_prefix": "/api/admin/daily-planner/run",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-agent-actions-department-progress",
+      "path_prefix": "/api/agent-actions/department-progress",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-agent-actions-openapi-json",
+      "path_prefix": "/api/agent-actions/openapi.json",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-agent-actions-tasks",
+      "path_prefix": "/api/agent-actions/tasks",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-agent-actions-tasks-assignable-people",
+      "path_prefix": "/api/agent-actions/tasks/assignable-people",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-agent-tasks",
+      "path_prefix": "/api/agent/tasks",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-agent-tasks-nested",
+      "path_prefix": "/api/agent/tasks/",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-announcements",
+      "path_prefix": "/api/announcements",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-announcements-nested",
+      "path_prefix": "/api/announcements/",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-feedback",
+      "path_prefix": "/api/feedback",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-feedback-nested",
+      "path_prefix": "/api/feedback/",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-m-bundles-manifest",
+      "path_prefix": "/api/m-bundles/manifest",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-mattermost-task-decomposer-action",
+      "path_prefix": "/api/mattermost/task-decomposer/action",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-mattermost-task-intake-action",
+      "path_prefix": "/api/mattermost/task-intake-action",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-mattermost-task-status-action",
+      "path_prefix": "/api/mattermost/task-status-action",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-me-daily-plan",
+      "path_prefix": "/api/me/daily-plan",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-notification-preferences",
+      "path_prefix": "/api/notification-preferences",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-notifications",
+      "path_prefix": "/api/notifications",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-notifications-nested",
+      "path_prefix": "/api/notifications/",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-approve-week",
+      "path_prefix": "/api/plan/approve-week",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-day-order",
+      "path_prefix": "/api/plan/day-order",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-insert",
+      "path_prefix": "/api/plan/insert",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-insert-batch",
+      "path_prefix": "/api/plan/insert-batch",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-integrations-workbench-daily-work",
+      "path_prefix": "/api/plan/integrations/workbench/daily-work",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-items",
+      "path_prefix": "/api/plan/items",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-items-nested",
+      "path_prefix": "/api/plan/items/",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-link-workbench",
+      "path_prefix": "/api/plan/link-workbench",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-overrun",
+      "path_prefix": "/api/plan/overrun",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-parse-import",
+      "path_prefix": "/api/plan/parse-import",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-pool",
+      "path_prefix": "/api/plan/pool",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-pool-claim",
+      "path_prefix": "/api/plan/pool/claim",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-pool-dispatch",
+      "path_prefix": "/api/plan/pool/dispatch",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-reschedule",
+      "path_prefix": "/api/plan/reschedule",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-retro",
+      "path_prefix": "/api/plan/retro",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-review",
+      "path_prefix": "/api/plan/review",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-settle-continue",
+      "path_prefix": "/api/plan/settle-continue",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-submit",
+      "path_prefix": "/api/plan/submit",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-suggest",
+      "path_prefix": "/api/plan/suggest",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-week",
+      "path_prefix": "/api/plan/week",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-workbench-candidates",
+      "path_prefix": "/api/plan/workbench-candidates",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-workbench-daily-id",
+      "path_prefix": "/api/plan/workbench-daily-id",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-workbench-feedback",
+      "path_prefix": "/api/plan/workbench-feedback",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-workbench-goals",
+      "path_prefix": "/api/plan/workbench-goals",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-workbench-tasks",
+      "path_prefix": "/api/plan/workbench-tasks",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-plan-workload",
+      "path_prefix": "/api/plan/workload",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-projects",
+      "path_prefix": "/api/projects",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-config",
+      "path_prefix": "/api/push/config",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-dispatch",
+      "path_prefix": "/api/push/dispatch",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-log",
+      "path_prefix": "/api/push/log",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-register",
+      "path_prefix": "/api/push/register",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-register-apns",
+      "path_prefix": "/api/push/register-apns",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-register-voip",
+      "path_prefix": "/api/push/register-voip",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-subscribe",
+      "path_prefix": "/api/push/subscribe",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-test",
+      "path_prefix": "/api/push/test",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-push-unsubscribe",
+      "path_prefix": "/api/push/unsubscribe",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-reminders",
+      "path_prefix": "/api/reminders",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-reminders-nested",
+      "path_prefix": "/api/reminders/",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-tasks",
+      "path_prefix": "/api/tasks",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-tasks-nested",
+      "path_prefix": "/api/tasks/",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-worker-api-worker-compat",
+      "path_prefix": "/api/worker/compat",
+      "target_base_url": "http://worker:3461"
+    },
+    {
+      "id": "jclaw-resource-api-library-documents",
+      "path_prefix": "/api/library/documents",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-library-documents-nested",
+      "path_prefix": "/api/library/documents/",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-library-files-nested",
+      "path_prefix": "/api/library/files/",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-release-notes",
+      "path_prefix": "/api/release-notes",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-resource-folders",
+      "path_prefix": "/api/resource-folders",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-resource-folders-nested",
+      "path_prefix": "/api/resource-folders/",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-resource-compat",
+      "path_prefix": "/api/resource/compat",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-resources",
+      "path_prefix": "/api/resources",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-resources-nested",
+      "path_prefix": "/api/resources/",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-system-docs",
+      "path_prefix": "/api/system-docs",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-api-system-docs-nested",
+      "path_prefix": "/api/system-docs/",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-resource-v1-files-nested",
+      "path_prefix": "/v1/files/",
+      "target_base_url": "http://resource:3462"
+    },
+    {
+      "id": "jclaw-admin-api-admin-compat",
+      "path_prefix": "/api/admin/compat",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-admin-llm-debug",
+      "path_prefix": "/api/admin/llm-debug",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-audit-events",
+      "path_prefix": "/api/audit/events",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-health",
+      "path_prefix": "/api/health",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-holidays",
+      "path_prefix": "/api/holidays",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-holidays-nested",
+      "path_prefix": "/api/holidays/",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-llm-config",
+      "path_prefix": "/api/llm-config",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-llm-control-plane",
+      "path_prefix": "/api/llm-control-plane",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-llm-control-plane-discover-models",
+      "path_prefix": "/api/llm-control-plane/discover-models",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-llm-control-plane-import-from-settings",
+      "path_prefix": "/api/llm-control-plane/import-from-settings",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-logs",
+      "path_prefix": "/api/logs",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-logs-nested",
+      "path_prefix": "/api/logs/",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-settings",
+      "path_prefix": "/api/settings",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-skill-labels",
+      "path_prefix": "/api/skill-labels",
+      "target_base_url": "http://admin:3467"
+    },
+    {
+      "id": "jclaw-admin-api-system",
+      "path_prefix": "/api/system",
+      "target_base_url": "http://admin:3467"
+    }
+  ]
+}

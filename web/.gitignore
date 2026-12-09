@@ -1,0 +1,5 @@
+node_modules/
+web/bundle.web.js
+web/chat-attachment-hash.worker.js
+web/locale-*.json
+web/livekit-client.js

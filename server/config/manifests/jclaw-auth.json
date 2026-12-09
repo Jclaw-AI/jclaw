@@ -1,0 +1,102 @@
+{
+  "id": "jclaw-auth",
+  "name": "JClaw Auth",
+  "type": "api-service",
+  "version": "0.1.0",
+  "description": "Auth domain facade for login, session, logout, Google OAuth and authorization compatibility.",
+  "health": "/healthz",
+  "entry": "/api/auth/compat",
+  "menus": [
+    {
+      "key": "auth.session.status",
+      "label": "会话状态",
+      "path": "/api/session",
+      "icon": "shield-check",
+      "permission": "auth.session",
+      "order": 10
+    },
+    {
+      "key": "auth.permissions.self",
+      "label": "我的权限",
+      "path": "/api/authz/me",
+      "icon": "key-round",
+      "permission": "auth.permission.read",
+      "order": 20
+    },
+    {
+      "key": "auth.permissions.catalog",
+      "label": "权限字典",
+      "path": "/api/authz/catalog",
+      "icon": "list-checks",
+      "permission": "auth.permission.read",
+      "order": 30
+    },
+    {
+      "key": "auth.roles",
+      "label": "角色维护",
+      "path": "/api/authz/roles",
+      "icon": "shield-check",
+      "permission": "auth.role.read",
+      "order": 10,
+      "ui_path": "/vue/admin/authz",
+      "ui_section": "system"
+    },
+    {
+      "key": "auth.config",
+      "label": "登录配置",
+      "path": "/api/auth/config",
+      "icon": "settings",
+      "permission": "authz.read",
+      "order": 50
+    }
+  ],
+  "permissions": [
+    {
+      "key": "auth.login",
+      "label": "登录"
+    },
+    {
+      "key": "auth.session",
+      "label": "会话"
+    },
+    {
+      "key": "auth.permission.read",
+      "label": "查看当前账号权限"
+    },
+    {
+      "key": "auth.role.read",
+      "label": "查看角色"
+    },
+    {
+      "key": "auth.role.write",
+      "label": "管理角色"
+    },
+    {
+      "key": "auth.permission.assign",
+      "label": "分配权限"
+    },
+    {
+      "key": "authz.read",
+      "label": "查看权限"
+    },
+    {
+      "key": "authz.write",
+      "label": "管理权限"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  },
+  "events": {
+    "publishes": [
+      "auth.login_succeeded",
+      "auth.logout_succeeded",
+      "auth.session_refreshed",
+      "authz.roles_updated"
+    ],
+    "subscribes": [
+      "user.updated",
+      "employee.deactivated"
+    ]
+  }
+}

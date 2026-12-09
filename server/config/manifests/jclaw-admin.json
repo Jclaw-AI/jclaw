@@ -1,0 +1,86 @@
+{
+  "id": "jclaw-admin",
+  "name": "JClaw Admin",
+  "type": "api-service",
+  "version": "0.1.0",
+  "description": "Admin domain facade for system settings, logs, audit events and remaining admin APIs.",
+  "health": "/healthz",
+  "entry": "/api/admin/compat",
+  "menus": [
+    {
+      "key": "admin.settings",
+      "label": "系统信息",
+      "path": "/api/settings",
+      "icon": "settings",
+      "permission": "admin.settings",
+      "order": 40,
+      "ui_paths": [
+        "/vue/admin?tab=system",
+        "/vue/admin?tab=holidays"
+      ],
+      "ui_section": "system"
+    },
+    {
+      "key": "admin.logs",
+      "label": "日志",
+      "path": "/api/logs",
+      "icon": "scroll-text",
+      "permission": "admin.logs",
+      "order": 30,
+      "ui_path": "/vue/admin?tab=logs",
+      "ui_section": "system"
+    },
+    {
+      "key": "admin.audit",
+      "label": "审计事件",
+      "path": "/api/audit/events",
+      "icon": "shield-alert",
+      "permission": "admin.audit",
+      "order": 20,
+      "ui_path": "/vue/admin?tab=audit",
+      "ui_section": "system"
+    },
+    {
+      "key": "admin.keywords",
+      "label": "关键词库",
+      "path": "/api/keywords",
+      "icon": "book-open",
+      "permission": "people.employee.write",
+      "order": 30,
+      "ui_path": "/vue/admin?tab=keywords",
+      "ui_section": "content"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "admin.settings",
+      "label": "系统设置"
+    },
+    {
+      "key": "admin.holidays.read",
+      "label": "查看节假日"
+    },
+    {
+      "key": "admin.logs",
+      "label": "查看日志"
+    },
+    {
+      "key": "admin.audit",
+      "label": "审计"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  },
+  "events": {
+    "publishes": [
+      "settings.updated",
+      "audit.event_recorded"
+    ],
+    "subscribes": [
+      "employee.updated",
+      "task.updated",
+      "resource.updated"
+    ]
+  }
+}

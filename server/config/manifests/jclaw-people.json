@@ -1,0 +1,69 @@
+{
+  "id": "jclaw-people",
+  "name": "JClaw People",
+  "type": "api-service",
+  "version": "0.1.0",
+  "description": "People domain facade for employee records, employee profiles, departments and Mattermost account maintenance.",
+  "health": "/healthz",
+  "entry": "/api/people/compat",
+  "menus": [
+    {
+      "key": "people.employees",
+      "label": "员工",
+      "path": "/api/employees",
+      "icon": "users",
+      "permission": "people.read",
+      "order": 10,
+      "ui_path": "/vue/admin?tab=members",
+      "ui_section": "staff"
+    },
+    {
+      "key": "people.departments",
+      "label": "组织部门",
+      "path": "/api/me/departments",
+      "icon": "building-2",
+      "permission": "people.read",
+      "order": 40,
+      "ui_path": "/vue/admin?tab=org",
+      "ui_section": "staff"
+    },
+    {
+      "key": "people.avatars",
+      "label": "头像",
+      "path": "/api/me/avatars",
+      "icon": "circle-user-round",
+      "permission": "people.read",
+      "order": 30,
+      "ui_path": "/vue/admin?tab=members",
+      "ui_section": "staff"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "people.read",
+      "label": "查看员工"
+    },
+    {
+      "key": "people.write",
+      "label": "编辑员工"
+    },
+    {
+      "key": "people.admin",
+      "label": "人员管理"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  },
+  "events": {
+    "publishes": [
+      "employee.created",
+      "employee.updated",
+      "employee.offboarded"
+    ],
+    "subscribes": [
+      "auth.login_succeeded",
+      "mattermost.user.updated"
+    ]
+  }
+}

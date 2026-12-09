@@ -1,0 +1,85 @@
+{
+  "id": "jclaw-resource",
+  "name": "JClaw Resource",
+  "type": "api-service",
+  "version": "0.1.0",
+  "description": "Resource domain facade for library documents, secure resources and system documentation.",
+  "health": "/healthz",
+  "entry": "/api/resource/compat",
+  "menus": [
+    {
+      "key": "resource.library",
+      "label": "资料库",
+      "path": "/api/library/documents",
+      "icon": "library",
+      "permission": "resource.read",
+      "order": 10,
+      "ui_path": "/vue/library",
+      "ui_section": "content"
+    },
+    {
+      "key": "resource.records",
+      "label": "凭据库",
+      "path": "/api/resources",
+      "icon": "folder-open",
+      "permission": "resource.read",
+      "order": 20,
+      "ui_path": "/vue/admin?tab=vault",
+      "ui_section": "content"
+    },
+    {
+      "key": "resource.system-docs",
+      "label": "系统说明",
+      "path": "/api/system-docs",
+      "icon": "book-open",
+      "permission": "resource.read",
+      "order": 40,
+      "ui_path": "/vue/admin?tab=system-docs",
+      "ui_section": "content"
+    },
+    {
+      "key": "resource.release-notes",
+      "label": "发布说明",
+      "path": "/api/release-notes",
+      "icon": "newspaper",
+      "permission": "resource.read",
+      "order": 50,
+      "ui_path": "/vue/admin?tab=system-docs",
+      "ui_section": "content"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "resource.read",
+      "label": "查看资料库"
+    },
+    {
+      "key": "resource.write",
+      "label": "编辑资料库"
+    },
+    {
+      "key": "resource.reveal",
+      "label": "查看加密内容"
+    },
+    {
+      "key": "resource.admin",
+      "label": "资料库管理"
+    }
+  ],
+  "api": {
+    "openapi": "/openapi.json"
+  },
+  "events": {
+    "publishes": [
+      "resource.created",
+      "resource.updated",
+      "resource.deleted",
+      "library.document_uploaded",
+      "system_doc.updated"
+    ],
+    "subscribes": [
+      "user.updated",
+      "task.completed"
+    ]
+  }
+}
