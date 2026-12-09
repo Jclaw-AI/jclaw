@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-09
+
+0.1.0 は別実装の試作版で、公開を取り下げました。0.2.0 が社内で使っている JClaw のコードをもとにした最初の公開版です。 / 0.1.0 was a separate prototype and has been withdrawn. 0.2.0 is the first public release based on the JClaw code we use in production.
+
 ### 追加 / Added
 - JClaw コミュニティ版の最初の公開 / First public release of the JClaw community edition
 - `docker compose up` で JClaw のサービス群・PostgreSQL・Valkey・SeaweedFS・Caddy・Mattermost Team Edition・LiveKit が起動し、最初の管理者を自動作成 / One `docker compose up` starts every service and creates the first admin

@@ -1,6 +1,6 @@
 {
   "name": "@jclaw/workbench-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "JClaw 工作台 UI（react-native-web）—— 移动端 RN 与桌面 Electron/Web 共用同一套组件",
   "scripts": {
