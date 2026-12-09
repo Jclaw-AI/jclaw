@@ -16,3 +16,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - チャット（チャンネル、DM、ファイル、ボイスメッセージ）、通話、ファイルライブラリ、タスク管理 / Chat (channels, DMs, files, voice messages), calls, file library and task management
 - OpenAI 互換 API による AI アシスタントと文字起こし（既定の接続先は APIRouter） / AI assistant and transcription through any OpenAI-compatible API (APIRouter by default)
 - UI は日本語が既定、英語・中国語にも対応 / Japanese UI by default, with English and Chinese
+
+### セキュリティ / Security
+- 既知の脆弱性がある依存ライブラリを更新（kin-openapi、shell-quote、ws など） / Updated dependencies with known vulnerabilities (kin-openapi, shell-quote, ws and others)
