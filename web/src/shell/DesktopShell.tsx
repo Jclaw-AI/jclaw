@@ -4,7 +4,6 @@ import {
   Animated,
   Easing,
   Modal,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -1877,8 +1876,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brand,
   },
   annPopupPrimaryText: {fontSize: 14, fontWeight: typography.weight.bold, color: '#fff'},
-  root: Platform.select({}) as object,
-  win: Platform.select({}) as object,
+  root: {flex: 1, width: '100%', minHeight: 0, backgroundColor: colors.bg},
+  win: {flex: 1, width: '100%', minHeight: 0, backgroundColor: colors.bg},
   mgrToggle: {
     flexDirection: 'row',
     gap: 6,
