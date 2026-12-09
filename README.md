@@ -28,6 +28,22 @@ JClaw は、複数の企業で日々の業務コミュニケーションに使�
 - **データは手元に**：メッセージ・ファイル・アカウントはすべて自分のサーバーに保存
 - **日本語ファースト**：UI は日本語が既定。英語・中国語（簡体 / 繁體）にも切り替え可能
 
+## スクリーンショット
+
+コミュニティ版（Web）。画面のデータはすべて架空のものです。
+
+| ワークデスク（週の計画とタスク） | チャット |
+|---|---|
+| <img src="docs/screenshots/workdesk.png" alt="ワークデスク" width="100%"> | <img src="docs/screenshots/chat.png" alt="チャット" width="100%"> |
+
+クラウド版 [JClaw Work](https://work.jclawai.net) は iOS・Android・Web で提供しています（App Store 掲載画像より）。
+
+<p>
+  <img src="docs/screenshots/work-mobile-chat.png" alt="JClaw Work のチャット" width="32%">
+  <img src="docs/screenshots/work-mobile-tasks.png" alt="JClaw Work のタスク" width="32%">
+  <img src="docs/screenshots/work-mobile-calls.png" alt="JClaw Work の音声通話" width="32%">
+</p>
+
 ## クイックスタート
 
 必要なもの：Docker（Compose v2）、メモリ 8GB 以上
