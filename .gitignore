@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs and outputs
+*.log
+tmp/
+output/
+
+# Build outputs
+node_modules/
+web/dist/
+server/jclaw
+*.tsbuildinfo
+
+# Backups (contain secrets)
+backups/

@@ -1,0 +1,29 @@
+jclaw
+Copyright 2026 JClawAI
+
+This product includes software developed by JClawAI (https://jclawai.net).
+
+The libraries compiled into the jclaw server and web UI, with their licenses
+and copyright notices, are listed in THIRD_PARTY_NOTICES.md.
+
+-------------------------------------------------------------------------------
+Separately licensed components started by compose.yaml
+-------------------------------------------------------------------------------
+
+compose.yaml starts the following programs as separate, unmodified
+containers pulled from their publishers' official images. They are NOT part of
+this repository, are not distributed by this project, and remain under their
+own licenses. JClaw communicates with them only over the network.
+
+  Mattermost Team Edition 11.11.5 (mattermost/mattermost-team-edition)
+    Chat backend, used only through its REST and WebSocket APIs.
+    Server source code: GNU Affero General Public License v3.0
+    Official binaries/images: distributed by Mattermost, Inc. under the MIT license
+    Source: https://github.com/mattermost/mattermost
+    "Mattermost" is a trademark of Mattermost, Inc. This project is not
+    affiliated with or endorsed by Mattermost, Inc.
+
+  PostgreSQL 17 (postgres)               PostgreSQL License
+  Valkey 8.1 (valkey/valkey)             BSD 3-Clause License
+  SeaweedFS 4.57 (chrislusf/seaweedfs)   Apache License 2.0
+  Caddy 2.11 (caddy)                     Apache License 2.0

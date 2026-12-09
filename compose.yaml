@@ -1,0 +1,234 @@
+# JClaw — self-hostable chat + AI workspace.
+#
+#   scripts/init.sh          # once: creates .env with random secrets
+#   docker compose up -d
+#
+# Only Caddy publishes ports. Everything else lives on the internal
+# "backend" network, which has no route to the internet. JClaw itself is also
+# on "egress" so it can reach the LLM API you configure.
+#
+# Mattermost Team Edition runs as a separate, unmodified container and is used
+# only through its HTTP API. It is licensed separately; see NOTICE.
+
+name: jclaw
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  caddy:
+    <<: *restart
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    depends_on:
+      jclaw:
+        condition: service_healthy
+    environment:
+      JCLAW_SITE_ADDRESS: ${JCLAW_SITE_ADDRESS:-:80}
+    ports:
+      - "${JCLAW_HTTP_PORT:-8080}:80"
+      - "${JCLAW_HTTPS_PORT:-8443}:443"
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge]
+
+  jclaw:
+    <<: *restart
+    build:
+      context: .
+      args:
+        VERSION: ${JCLAW_VERSION:-}
+    image: jclaw:${JCLAW_VERSION:-local}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+      mattermost:
+        condition: service_started
+    environment:
+      JCLAW_PUBLIC_URL: ${JCLAW_PUBLIC_URL:-http://localhost:8080}
+      JCLAW_DATABASE_URL: postgres://jclaw:${POSTGRES_PASSWORD:?run scripts/init.sh}@postgres:5432/jclaw?sslmode=disable
+      JCLAW_VALKEY_URL: redis://:${VALKEY_PASSWORD:?run scripts/init.sh}@valkey:6379/0
+      JCLAW_MATTERMOST_URL: http://mattermost:8065
+      JCLAW_SETUP_TOKEN: ${JCLAW_SETUP_TOKEN:-}
+      JCLAW_SECRET_KEY: ${JCLAW_SECRET_KEY:?run scripts/init.sh}
+      JCLAW_MAX_UPLOAD_MB: ${JCLAW_MAX_UPLOAD_MB:-50}
+      JCLAW_DEFAULT_LOCALE: ${JCLAW_DEFAULT_LOCALE:-ja}
+      JCLAW_TRUST_PROXY: "true"
+      JCLAW_AI_MODEL: ${JCLAW_AI_MODEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    networks: [edge, backend]
+
+  postgres:
+    <<: *restart
+    image: postgres:17.12-alpine@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+    environment:
+      POSTGRES_USER: jclaw
+      POSTGRES_DB: jclaw
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/init.sh}
+      MATTERMOST_DB_PASSWORD: ${MATTERMOST_DB_PASSWORD:?run scripts/init.sh}
+    configs:
+      - source: postgres-init
+        target: /docker-entrypoint-initdb.d/10-mattermost.sh
+        mode: 0555
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jclaw -d jclaw"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [backend]
+
+  valkey:
+    <<: *restart
+    image: valkey/valkey:8.1.12-alpine@sha256:c3b7a10e8080c9de0c61791a78c791b293fa440e791d7b67bcd2be968f3446a7
+    command: ["valkey-server", "--requirepass", "${VALKEY_PASSWORD:?run scripts/init.sh}", "--save", "60", "1"]
+    volumes:
+      - valkey-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "valkey-cli --no-auth-warning -a \"$$VALKEY_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    environment:
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD}
+    networks: [backend]
+
+  seaweedfs:
+    <<: *restart
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
+    entrypoint: ["/bin/sh", "/jclaw/start.sh"]
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:?run scripts/init.sh}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:?run scripts/init.sh}
+    configs:
+      - source: seaweedfs-start
+        target: /jclaw/start.sh
+        mode: 0555
+    volumes:
+      - seaweedfs-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9333/cluster/status && nc -z 127.0.0.1 8333"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [backend]
+
+  mattermost:
+    <<: *restart
+    # Team Edition publishes linux/amd64 images only. On Apple Silicon it runs
+    # through Docker's amd64 emulation (Rosetta / QEMU).
+    image: mattermost/mattermost-team-edition:11.11.5@sha256:ad483bd93a237945609d623f527b633f96d43a46bcb815f07b74c7264d04d044
+    platform: linux/amd64
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+    environment:
+      MM_SQLSETTINGS_DRIVERNAME: postgres
+      MM_SQLSETTINGS_DATASOURCE: postgres://mattermost:${MATTERMOST_DB_PASSWORD}@postgres:5432/mattermost?sslmode=disable&connect_timeout=10
+      MM_SERVICESETTINGS_SITEURL: http://mattermost:8065
+      MM_SERVICESETTINGS_LISTENADDRESS: ":8065"
+      MM_SERVICESETTINGS_ENABLELOCALMODE: "true"
+      MM_SERVICESETTINGS_ENABLEUSERACCESSTOKENS: "true"
+      MM_SERVICESETTINGS_ENABLEBOTACCOUNTCREATION: "true"
+      MM_SERVICESETTINGS_ENABLESECURITYFIXALERT: "false"
+      MM_TEAMSETTINGS_ENABLEOPENSERVER: "false"
+      MM_FILESETTINGS_DRIVERNAME: amazons3
+      MM_FILESETTINGS_AMAZONS3ACCESSKEYID: ${S3_ACCESS_KEY}
+      MM_FILESETTINGS_AMAZONS3SECRETACCESSKEY: ${S3_SECRET_KEY}
+      MM_FILESETTINGS_AMAZONS3BUCKET: mattermost
+      MM_FILESETTINGS_AMAZONS3ENDPOINT: seaweedfs:8333
+      MM_FILESETTINGS_AMAZONS3REGION: us-east-1
+      MM_FILESETTINGS_AMAZONS3SSL: "false"
+      # No plugins: JClaw only needs the core chat API.
+      MM_PLUGINSETTINGS_ENABLE: "false"
+      MM_PLUGINSETTINGS_ENABLEUPLOADS: "false"
+      MM_PLUGINSETTINGS_ENABLEMARKETPLACE: "false"
+      MM_PLUGINSETTINGS_AUTOMATICPREPACKAGEDPLUGINS: "false"
+      MM_LOGSETTINGS_ENABLEDIAGNOSTICS: "false"
+      MM_EMAILSETTINGS_SENDEMAILNOTIFICATIONS: "false"
+      MM_EMAILSETTINGS_SENDPUSHNOTIFICATIONS: "false"
+    volumes:
+      - mattermost-config:/mattermost/config
+      - mattermost-data:/mattermost/data
+      - mattermost-logs:/mattermost/logs
+      - mattermost-plugins:/mattermost/plugins
+    healthcheck:
+      test: ["CMD", "/mattermost/bin/mmctl", "system", "status", "--local"]
+      interval: 15s
+      timeout: 10s
+      start_period: 120s
+      retries: 10
+    networks: [backend]
+
+# Small config files are inlined here (not bind-mounted) so the stack also
+# works when the project folder is not shared with the Docker VM or daemon.
+# "$$" is a literal "$" for the program, not compose interpolation.
+configs:
+  caddyfile:
+    content: |
+      # JCLAW_SITE_ADDRESS:
+      #   ":80"               plain HTTP (local use, default)
+      #   "chat.example.com"  automatic HTTPS with Let's Encrypt (publish ports 80 and 443)
+      {$$JCLAW_SITE_ADDRESS::80} {
+      	encode zstd gzip
+      	reverse_proxy jclaw:8080
+      	header -Server
+      }
+
+  postgres-init:
+    # Runs once when the volume is first created: a separate role and database
+    # for Mattermost, so JClaw and Mattermost never share tables.
+    content: |
+      #!/bin/sh
+      set -eu
+      psql -v ON_ERROR_STOP=1 --username "$$POSTGRES_USER" --dbname "$$POSTGRES_DB" \
+        -v mm_password="$$MATTERMOST_DB_PASSWORD" <<'SQL'
+      CREATE ROLE mattermost LOGIN PASSWORD :'mm_password';
+      CREATE DATABASE mattermost OWNER mattermost;
+      SQL
+
+  seaweedfs-start:
+    # Writes the S3 credentials from the environment, then starts SeaweedFS
+    # (master + volume + filer + S3 gateway in one process).
+    content: |
+      #!/bin/sh
+      set -eu
+      umask 077
+      # The file from a previous start belongs to the seaweed user; sticky
+      # /tmp (protected_regular) would refuse to reopen it, so replace it.
+      rm -f /tmp/s3.json
+      cat > /tmp/s3.json <<JSON
+      {"identities":[{"name":"jclaw",
+        "credentials":[{"accessKey":"$${S3_ACCESS_KEY}","secretKey":"$${S3_SECRET_KEY}"}],
+        "actions":["Admin","Read","List","Tagging","Write"]}]}
+      JSON
+      chown seaweed:seaweed /tmp/s3.json 2>/dev/null || true
+      exec /entrypoint.sh server -dir=/data -s3 -s3.port=8333 -s3.config=/tmp/s3.json \
+        -master.volumeSizeLimitMB=1024 -volume.max=0
+
+networks:
+  edge: {}
+  backend:
+    internal: true
+
+volumes:
+  caddy-data:
+  caddy-config:
+  postgres-data:
+  valkey-data:
+  seaweedfs-data:
+  mattermost-config:
+  mattermost-data:
+  mattermost-logs:
+  mattermost-plugins:
