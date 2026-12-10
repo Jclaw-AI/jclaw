@@ -33,7 +33,7 @@ RUN set -eux; \
         -o "/out/${cmd}" "./cmd/${cmd}"; \
     done
 
-FROM alpine:3.22
+FROM alpine:3.25
 # ffmpeg: call recordings and video thumbnails. curl + jq: the setup script.
 RUN apk add --no-cache ca-certificates tzdata ffmpeg curl jq \
  && addgroup -S jclaw && adduser -S -G jclaw -h /home/jclaw -s /sbin/nologin jclaw \
