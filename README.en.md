@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/Jclaw-AI/jclaw/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Jclaw-AI/jclaw/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0A0D14&color=00D2FF"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
-  <a href="https://apirouter.jp/register?aff=jclawai-jclaw&utm_source=github&utm_medium=readme&utm_campaign=jclaw"><img alt="Powered by APIRouter" src="https://img.shields.io/badge/Powered_by-APIRouter-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
+  <a href="https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=jclaw"><img alt="Powered by APIRouter" src="https://img.shields.io/badge/Powered_by-APIRouter-2E5BFF?style=for-the-badge&labelColor=0A0D14"></a>
   <a href="https://jclawai.net"><img alt="JClawAI" src="https://img.shields.io/badge/JClawAI-open_source-00D2FF?style=for-the-badge&labelColor=0A0D14"></a>
 </p>
 
@@ -100,7 +100,7 @@ AI features use an OpenAI-compatible API. Set these in `.env`, then apply them w
 
 When you use AI features, the relevant messages or audio are sent to the API you configure. Choose a provider that fits your organisation's policies.
 
-We recommend [APIRouter](https://apirouter.jp/register?aff=jclawai-jclaw&utm_source=github&utm_medium=readme&utm_campaign=jclaw): one key for all the major models. Any vendor's official API or another compatible service works as well.
+We recommend [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=jclaw): one key for all the major models. Any vendor's official API or another compatible service works as well.
 
 ## Development
 
@@ -134,4 +134,4 @@ For questions and discussion, join the [JClawAI community](https://jclawai.net).
   </picture>
 </a>
 
-Open source and community for AI builders in Japan. Powered by [APIRouter](https://apirouter.jp/register?aff=jclawai-jclaw&utm_source=github&utm_medium=readme&utm_campaign=jclaw).
+Open source and community for AI builders in Japan. Powered by [APIRouter](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=jclaw).
